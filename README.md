@@ -1,6 +1,6 @@
 # 🎴 Memory Match
 
-Ein modernes Memory-Spiel im Browser – mit Vorschau-Phase, 3D-Flip-Animationen, Timer, Fehlerzähler und Konfetti beim Gewinnen.
+Ein modernes Memory-Spiel im Browser – mit jeder Runde neuen Bildern, 4 Spielfeldern, 5 Sprachen und hellem oder dunklem Design.
 
 Gebaut mit reinem **HTML, CSS und JavaScript** – keine Bibliotheken und kein Build-Tool erforderlich.
 
@@ -15,15 +15,14 @@ Gebaut mit reinem **HTML, CSS und JavaScript** – keine Bibliotheken und kein B
 ## ✨ Features
 
 * 🎲 **Jede Runde neue Bilder** – 10 Emoji-Themen mit je 24 Bildern und Monster, die jedes Mal neu gezeichnet werden.
-* 👀 **Vorschau-Phase** – Alle Karten werden kurz aufgedeckt, damit du sie dir einprägen kannst.
-* 🎚️ **3 Schwierigkeitsgrade** – Einfach (5 s), Normal (3 s), Schwer (1,5 s).
-* 🎬 **3D-Flip-Animationen** – Die Karten drehen sich realistisch um.
-* ⏱️ **Timer, Züge- & Fehlerzähler** – Alles wird live in der Statusleiste angezeigt.
-* 🏆 **Gewinn-Overlay mit Konfetti** – Inklusive Statistik am Ende des Spiels.
-* 📱 **Responsive** – Funktioniert auf Desktop, Tablet und Smartphone.
-* 🎨 **Modernes Glassmorphism-Design** – Dunkler Farbverlauf mit verschwommenen Panels.
-* 🧠 **Faires Spielprinzip** – Während der Vorschau können keine Karten ausgewählt werden.
-* 🚫 **Keine externen Abhängigkeiten** – Kein CDN, keine Bilder und keine Fonts erforderlich.
+* 🔢 **4 Spielfelder** – 3×4, 4×4, 4×5 und 5×6. Jede Karte hat einen Partner.
+* 🎚️ **3 Schwierigkeitsgrade** – bestimmen, wie lange die Karten am Anfang zu sehen sind.
+* 🌍 **5 Sprachen** – Deutsch, Englisch, Italienisch, Türkisch und Arabisch (von rechts nach links).
+* 🌓 **Hell und Dunkel** – folgt dem Gerät oder der eigenen Wahl.
+* 📱 **Voll responsiv** – das ganze Spielfeld passt ohne Scrollen auf Handy, Tablet und Computer, auch im Querformat.
+* ⏱️ **Zeit, Züge und Fehler** – mit Konfetti und Statistik am Ende.
+* 💾 **Merkt sich alles** – Sprache, Farben, Spielfeld, Schwierigkeit und Bilder.
+* 🚫 **Keine externen Abhängigkeiten** – kein CDN, keine Bilddateien, keine Schriften.
 
 ---
 
@@ -33,7 +32,7 @@ Gebaut mit reinem **HTML, CSS und JavaScript** – keine Bibliotheken und kein B
 Beim Laden wird automatisch ein neues Spiel erstellt.
 
 **Vorschau-Phase**
-Alle 20 Karten werden für einige Sekunden aufgedeckt. Ein Banner oben zeigt den Countdown, während ein Balken unten den Fortschritt anzeigt.
+Alle Karten werden kurz aufgedeckt. Countdown und Balken zeigen, wie viel Zeit noch bleibt.
 
 **Karten drehen sich um**
 Nach Ablauf der Vorschau werden alle Karten wieder verdeckt.
@@ -45,7 +44,7 @@ Klicke nacheinander auf zwei Karten:
 * ❌ **Unterschiedliche Symbole** → Die Karten drehen sich nach 0,9 Sekunden wieder zurück und der Fehlerzähler wird um 1 erhöht.
 
 **Gewinnen**
-Sobald alle 10 Paare gefunden wurden, erscheint ein Konfetti-Regen mit deiner Statistik:
+Sobald alle Paare gefunden wurden, erscheint ein Konfetti-Regen mit deiner Statistik:
 
 * ⏱️ Zeit
 * 🔄 Züge
@@ -55,53 +54,37 @@ Sobald alle 10 Paare gefunden wurden, erscheint ein Konfetti-Regen mit deiner St
 
 ## 🎚️ Schwierigkeitsgrade
 
-| Schwierigkeit | Vorschauzeit | Geeignet für                |
-| ------------- | -----------: | --------------------------- |
-| 😌 Einfach    |   5 Sekunden | Anfänger & Kinder           |
-| 🙂 Normal     |   3 Sekunden | Standard / Klassisch        |
-| 😈 Schwer     | 1,5 Sekunden | Profis & Gedächtniskünstler |
+Größere Spielfelder werden länger gezeigt:
 
-💡 Die Auswahl wird beim Klick auf **🔄 Neues Spiel** übernommen.
+| Schwierigkeit | 3×4 | 4×4 | 4×5 | 5×6 |
+| ------------- | --: | --: | --: | --: |
+| Einfach       | 3 s | 4 s | 5 s | 7,5 s |
+| Normal        | 1,8 s | 2,4 s | 3 s | 4,5 s |
+| Schwer        | 0,9 s | 1,2 s | 1,5 s | 2,3 s |
 
 ---
 
 ## 🎨 Anpassungen
 
-### Eigene Bilder verwenden
+| Was | Wo |
+| --- | --- |
+| Bilder und Themen | `EMOJI_THEMES` in `themes.js` |
+| Spielfelder | `SIZES` in `script.js` (Anzahl der Karten muss gerade sein) |
+| Vorschauzeit | `LEVELS` in `script.js` (Millisekunden pro Paar) |
+| Texte und Sprachen | `translations.js`, dazu ein Eintrag im Sprachmenü in `index.html` und Themennamen in `themes.js` |
+| Farben | die Variablen ganz oben in `style.css` |
 
-In `themes.js` stehen alle Themen. Ein neues Thema ist eine neue Zeile und erscheint automatisch im Menü:
+Ein neues Thema erscheint automatisch im Menü:
 
 ```javascript
-wetter: { name: "☀️ Wetter", icons: "☀️ 🌈 ⛄ ..." },
+wetter: {
+  symbol: "☀️",
+  names: { de: "Wetter", en: "Weather", it: "Meteo", tr: "Hava", ar: "الطقس" },
+  icons: "☀️ 🌈 ⛄ ...",
+},
 ```
 
-⚠️ Ein Thema braucht **mindestens 20 verschiedene Emojis**, getrennt durch Leerzeichen. So kommt nie ein Bild aus der letzten Runde wieder.
-
-### Board-Größe ändern
-
-In `script.js` `ROWS` und `COLS` anpassen (das Produkt muss gerade sein) und in `style.css` die Spaltenzahl von `#board` auf denselben Wert setzen. Die Anzahl der Paare wird berechnet. Bei mehr als 10 Paaren braucht jedes Thema mindestens doppelt so viele Emojis wie Paare.
-
-### Farben anpassen
-
-In `style.css` können die Farbverläufe geändert werden, zum Beispiel:
-
-```css
-body {
-  background: linear-gradient(135deg, #0f172a, #1e293b, #0ea5e9);
-}
-```
-
-### Vorschau-Zeiten anpassen
-
-In `index.html` können bei den `<option>`-Werten die Vorschauzeiten angepasst werden.
-
-Die Werte werden in **Millisekunden** angegeben:
-
-```html
-<option value="8000">😌 Sehr einfach (8 s)</option>
-<option value="3000" selected>🙂 Normal (3 s)</option>
-<option value="1000">😈 Hardcore (1 s)</option>
-```
+Es braucht mindestens so viele verschiedene Emojis, wie das größte Spielfeld Paare hat (15), besser 24.
 
 ---
 
@@ -111,9 +94,7 @@ Die Werte werden in **Millisekunden** angegeben:
 * [ ] 🏆 **Highscore-Liste** – Top 5 Zeiten mit `localStorage`
 * [ ] 👥 **2-Spieler-Modus** – Abwechselnd am selben Gerät
 * [ ] 💡 **Tipp-Button** – Zeigt kurz 2 Karten (kostet 1 Fehler)
-* [ ] 🌓 **Dark-/Light-Mode-Umschalter**
 * [ ] 📊 **Statistik-Seite** – Beste Zeit, durchschnittliche Züge
-* [ ] 🌐 **Mehrsprachigkeit** – Deutsch / Englisch
 
 ---
 

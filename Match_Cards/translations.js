@@ -1,0 +1,48 @@
+/* ===== Texte der Oberfläche ===== */
+const TRANSLATIONS = {
+  de: {
+    time: "Zeit", moves: "Züge", errors: "Fehler", pairs: "Paare",
+    memorize: "Einprägen … {n}s", play: "Finde die Paare!", done: "Geschafft!",
+    newGame: "Neues Spiel", settings: "Einstellungen", pictures: "Bilder", surprise: "🎲 Überraschung",
+    size: "Spielfeld", level: "Schwierigkeit", easy: "Einfach", normal: "Normal", hard: "Schwer",
+    levelHint: "Bestimmt, wie lange du die Karten am Anfang siehst.",
+    start: "Spiel starten", close: "Schließen", language: "Sprache", mode: "Hell oder dunkel",
+    won: "Gewonnen!", wonText: "Du hast alle Paare gefunden.", again: "Weiter mit neuen Bildern", card: "Karte {n}",
+  },
+  en: {
+    time: "Time", moves: "Moves", errors: "Misses", pairs: "Pairs",
+    memorize: "Memorize … {n}s", play: "Find the pairs!", done: "Well done!",
+    newGame: "New game", settings: "Settings", pictures: "Pictures", surprise: "🎲 Surprise",
+    size: "Board", level: "Difficulty", easy: "Easy", normal: "Normal", hard: "Hard",
+    levelHint: "Sets how long you see the cards at the start.",
+    start: "Start game", close: "Close", language: "Language", mode: "Light or dark",
+    won: "You won!", wonText: "You found all the pairs.", again: "Continue with new pictures", card: "Card {n}",
+  },
+  it: {
+    time: "Tempo", moves: "Mosse", errors: "Errori", pairs: "Coppie",
+    memorize: "Memorizza … {n}s", play: "Trova le coppie!", done: "Ce l'hai fatta!",
+    newGame: "Nuova partita", settings: "Impostazioni", pictures: "Immagini", surprise: "🎲 Sorpresa",
+    size: "Tabellone", level: "Difficoltà", easy: "Facile", normal: "Normale", hard: "Difficile",
+    levelHint: "Decide per quanto tempo vedi le carte all'inizio.",
+    start: "Inizia", close: "Chiudi", language: "Lingua", mode: "Chiaro o scuro",
+    won: "Hai vinto!", wonText: "Hai trovato tutte le coppie.", again: "Continua con nuove immagini", card: "Carta {n}",
+  },
+  tr: {
+    time: "Süre", moves: "Hamle", errors: "Hata", pairs: "Eşler",
+    memorize: "Ezberle … {n}s", play: "Eşleri bul!", done: "Başardın!",
+    newGame: "Yeni oyun", settings: "Ayarlar", pictures: "Resimler", surprise: "🎲 Sürpriz",
+    size: "Oyun alanı", level: "Zorluk", easy: "Kolay", normal: "Normal", hard: "Zor",
+    levelHint: "Başta kartları ne kadar süre göreceğini belirler.",
+    start: "Oyunu başlat", close: "Kapat", language: "Dil", mode: "Açık veya koyu",
+    won: "Kazandın!", wonText: "Bütün eşleri buldun.", again: "Yeni resimlerle devam et", card: "Kart {n}",
+  },
+  ar: {
+    time: "الوقت", moves: "الحركات", errors: "الأخطاء", pairs: "الأزواج",
+    memorize: "احفظ البطاقات … {n}", play: "ابحث عن الأزواج!", done: "أحسنت!",
+    newGame: "لعبة جديدة", settings: "الإعدادات", pictures: "الصور", surprise: "🎲 مفاجأة",
+    size: "حجم اللوحة", level: "الصعوبة", easy: "سهل", normal: "عادي", hard: "صعب",
+    levelHint: "يحدد مدة ظهور البطاقات في البداية.",
+    start: "ابدأ اللعبة", close: "إغلاق", language: "اللغة", mode: "فاتح أو داكن",
+    won: "لقد فزت!", wonText: "لقد وجدت كل الأزواج.", again: "تابع بصور جديدة", card: "بطاقة {n}",
+  },
+};
