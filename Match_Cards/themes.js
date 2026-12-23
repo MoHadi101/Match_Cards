@@ -1,26 +1,72 @@
 /* ===== Bilder-Themen =====
-   Jede Runde nimmt 10 Bilder aus einem Thema.
-   Ein Thema braucht mindestens 20 verschiedene Emojis,
-   damit nie ein Bild aus der letzten Runde wiederkommt. */
+   Jede Runde nimmt ihre Bilder aus einem Thema. Ein Thema braucht
+   mindestens 15 verschiedene Emojis für das größte Spielfeld, besser 24,
+   damit möglichst wenige Bilder aus der letzten Runde wiederkommen. */
 const EMOJI_THEMES = {
-  tiere:     { name: "🐶 Tiere",      icons: "🐶 🐱 🐭 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🦉 🦄 🐝 🦋 🐢 🐘 🦒 🦔" },
-  meer:      { name: "🐠 Meer",       icons: "🐠 🐙 🦀 🐳 🦈 🐬 🦑 🦐 🐚 🐡 🦞 🌊 ⚓ ⛵ 🏝️ 🐊 🦆 🚤 🎣 🧜‍♀️ 🏄 🦢 🔱 🏖️" },
-  essen:     { name: "🍕 Essen",      icons: "🍕 🍔 🍟 🌭 🌮 🍣 🍩 🍪 🎂 🍦 🍫 🍿 🥨 🥐 🧀 🥚 🍝 🥞 🍭 🥪 🥗 🍯 ☕ 🥟" },
-  obst:      { name: "🍓 Obst & Gemüse", icons: "🍎 🍌 🍇 🍒 🍓 🥝 🍑 🍍 🥥 🍉 🍋 🍊 🍐 🥕 🌽 🥦 🍆 🥑 🍅 🥒 🌶️ 🥔 🍄 🥜" },
-  natur:     { name: "🌸 Natur",      icons: "🌸 🌻 🌹 🌷 🌵 🌴 🌲 🍁 🍀 🌈 ⛄ 🔥 💧 ⚡ ❄️ 🌙 ⭐ ☀️ 🌋 🌪️ ☁️ 🍂 🌾 🏔️" },
-  fahrzeuge: { name: "🚗 Fahrzeuge",  icons: "🚗 🚕 🚌 🚓 🚑 🚒 🚜 🚚 🏎️ 🏍️ 🚲 🛴 🚂 🚇 ✈️ 🚁 🚀 🛸 ⛵ 🚢 🚠 🎈 🛹 🛶" },
-  sport:     { name: "⚽ Sport & Spiel", icons: "⚽ 🏀 🏈 ⚾ 🎾 🏐 🎱 🏓 🥊 🎯 🎳 ⛸️ 🎿 🏆 🎮 🎲 🧩 🪁 🏹 🥇 ♟️ 🎰 🏸 🛷" },
-  musik:     { name: "🎸 Musik & Kunst", icons: "🎸 🎹 🥁 🎺 🎻 🎷 🎤 🎧 🎨 🎬 🎭 📷 📺 📻 🎪 🎟️ 🖍️ ✏️ 📚 💃 🎵 🔔 🧶 🎠" },
-  gruselig:  { name: "👻 Grusel & Magie", icons: "👻 🎃 💀 👽 🤖 👾 🧙 🧛 🧟 🧚 🐉 🦇 🕷️ 🕸️ 🔮 🧪 🗝️ 👑 💎 ⚔️ 🏰 🌕 🕯️ 🦖" },
-  gesichter: { name: "😎 Gesichter",  icons: "😎 😂 😍 😡 😱 😴 🤢 🥶 🥵 🤯 🥳 🤠 🤓 😇 😈 🤡 😭 🤑 🤐 🤕 😜 🥺 🤫 🤔" },
+  tiere: {
+    symbol: "🐶",
+    names: { de: "Tiere", en: "Animals", it: "Animali", tr: "Hayvanlar", ar: "حيوانات" },
+    icons: "🐶 🐱 🐭 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🦉 🦄 🐝 🦋 🐢 🐘 🦒 🦔",
+  },
+  meer: {
+    symbol: "🐠",
+    names: { de: "Meer", en: "Sea", it: "Mare", tr: "Deniz", ar: "البحر" },
+    icons: "🐠 🐙 🦀 🐳 🦈 🐬 🦑 🦐 🐚 🐡 🦞 🌊 ⚓ ⛵ 🏝️ 🐊 🦆 🚤 🎣 🧜‍♀️ 🏄 🦢 🔱 🏖️",
+  },
+  essen: {
+    symbol: "🍕",
+    names: { de: "Essen", en: "Food", it: "Cibo", tr: "Yemek", ar: "طعام" },
+    icons: "🍕 🍔 🍟 🌭 🌮 🍣 🍩 🍪 🎂 🍦 🍫 🍿 🥨 🥐 🧀 🥚 🍝 🥞 🍭 🥪 🥗 🍯 ☕ 🥟",
+  },
+  obst: {
+    symbol: "🍓",
+    names: { de: "Obst & Gemüse", en: "Fruit & veg", it: "Frutta e verdura", tr: "Meyve ve sebze", ar: "فواكه وخضار" },
+    icons: "🍎 🍌 🍇 🍒 🍓 🥝 🍑 🍍 🥥 🍉 🍋 🍊 🍐 🥕 🌽 🥦 🍆 🥑 🍅 🥒 🌶️ 🥔 🍄 🥜",
+  },
+  natur: {
+    symbol: "🌸",
+    names: { de: "Natur", en: "Nature", it: "Natura", tr: "Doğa", ar: "الطبيعة" },
+    icons: "🌸 🌻 🌹 🌷 🌵 🌴 🌲 🍁 🍀 🌈 ⛄ 🔥 💧 ⚡ ❄️ 🌙 ⭐ ☀️ 🌋 🌪️ ☁️ 🍂 🌾 🏔️",
+  },
+  fahrzeuge: {
+    symbol: "🚗",
+    names: { de: "Fahrzeuge", en: "Vehicles", it: "Veicoli", tr: "Taşıtlar", ar: "مركبات" },
+    icons: "🚗 🚕 🚌 🚓 🚑 🚒 🚜 🚚 🏎️ 🏍️ 🚲 🛴 🚂 🚇 ✈️ 🚁 🚀 🛸 ⛵ 🚢 🚠 🎈 🛹 🛶",
+  },
+  sport: {
+    symbol: "⚽",
+    names: { de: "Sport & Spiel", en: "Sports & games", it: "Sport e giochi", tr: "Spor ve oyun", ar: "رياضة وألعاب" },
+    icons: "⚽ 🏀 🏈 ⚾ 🎾 🏐 🎱 🏓 🥊 🎯 🎳 ⛸️ 🎿 🏆 🎮 🎲 🧩 🪁 🏹 🥇 ♟️ 🎰 🏸 🛷",
+  },
+  musik: {
+    symbol: "🎸",
+    names: { de: "Musik & Kunst", en: "Music & art", it: "Musica e arte", tr: "Müzik ve sanat", ar: "موسيقى وفن" },
+    icons: "🎸 🎹 🥁 🎺 🎻 🎷 🎤 🎧 🎨 🎬 🎭 📷 📺 📻 🎪 🎟️ 🖍️ ✏️ 📚 💃 🎵 🔔 🧶 🎠",
+  },
+  gruselig: {
+    symbol: "👻",
+    names: { de: "Grusel & Magie", en: "Spooky & magic", it: "Paura e magia", tr: "Korku ve sihir", ar: "رعب وسحر" },
+    icons: "👻 🎃 💀 👽 🤖 👾 🧙 🧛 🧟 🧚 🐉 🦇 🕷️ 🕸️ 🔮 🧪 🗝️ 👑 💎 ⚔️ 🏰 🌕 🕯️ 🦖",
+  },
+  gesichter: {
+    symbol: "😎",
+    names: { de: "Gesichter", en: "Faces", it: "Faccine", tr: "Yüzler", ar: "وجوه" },
+    icons: "😎 😂 😍 😡 😱 😴 🤢 🥶 🥵 🤯 🥳 🤠 🤓 😇 😈 🤡 😭 🤑 🤐 🤕 😜 🥺 🤫 🤔",
+  },
 };
 
 const MONSTER_THEME = "monster";
-const MONSTER_NAME = "👾 Gezeichnete Monster";
+const MONSTER_NAMES = { de: "Monster", en: "Monsters", it: "Mostri", tr: "Canavarlar", ar: "وحوش" };
+
+function themeName(theme, lang) {
+  if (theme === MONSTER_THEME) return "👾 " + MONSTER_NAMES[lang];
+  const { symbol, names } = EMOJI_THEMES[theme];
+  return `${symbol} ${names[lang] || names.de}`;
+}
 
 /* ===== Gezeichnete Monster =====
    Werden für jede Runde neu erfunden. Farbe und Form sind innerhalb
-   einer Runde so verteilt, dass man alle 10 gut unterscheiden kann. */
+   einer Runde so verteilt, dass man alle gut unterscheiden kann. */
 const MONSTER_BODIES = [
   '<path d="M20 88V50a30 30 0 0 1 60 0v38l-10-8-10 8-10-8-10 8-10-8z"/>',          // Geist
   '<circle cx="50" cy="56" r="33"/>',                                               // Kugel
@@ -51,6 +97,14 @@ const MONSTER_MOUTHS = [
 
 function randomInt(n) {
   return Math.floor(Math.random() * n);
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
 
 function createMonsters(count) {
@@ -86,7 +140,7 @@ function createMonsters(count) {
 const LAST_ROUND_KEY = "memory.lastRound";
 
 function readLastRound() {
-  try { return JSON.parse(localStorage.getItem(LAST_ROUND_KEY)) || {}; } catch { return {}; }
+  try { return JSON.parse(loadSetting(LAST_ROUND_KEY)) || {}; } catch { return {}; }
 }
 
 function pickTheme(choice, lastTheme) {
@@ -97,23 +151,24 @@ function pickTheme(choice, lastTheme) {
   return others[randomInt(others.length)];
 }
 
-// Ergebnis: { name, pictures: [{ id, html }] }
+// Ergebnis: { theme, pictures: [{ id, html }] }
 function pickRound(choice, count) {
   const last = readLastRound();
   const theme = pickTheme(choice, last.theme);
-  let name = MONSTER_NAME;
   let pictures;
 
   if (theme === MONSTER_THEME) {
     pictures = createMonsters(count);
   } else {
-    name = EMOJI_THEMES[theme].name;
+    // Zuerst Bilder, die in der letzten Runde nicht dabei waren
     const used = last.icons || [];
-    const fresh = EMOJI_THEMES[theme].icons.split(" ").filter(icon => !used.includes(icon));
-    pictures = shuffle(fresh).slice(0, count).map(icon => ({ id: icon, html: icon }));
+    const icons = shuffle(EMOJI_THEMES[theme].icons.split(" "));
+    const fresh = icons.filter(icon => !used.includes(icon));
+    const seen = icons.filter(icon => used.includes(icon));
+    pictures = [...fresh, ...seen].slice(0, count).map(icon => ({ id: icon, html: icon }));
   }
 
   const icons = theme === MONSTER_THEME ? [] : pictures.map(p => p.id);
-  try { localStorage.setItem(LAST_ROUND_KEY, JSON.stringify({ theme, icons })); } catch { /* Speicher gesperrt */ }
-  return { name, pictures };
+  saveSetting(LAST_ROUND_KEY, JSON.stringify({ theme, icons }));
+  return { theme, pictures };
 }
