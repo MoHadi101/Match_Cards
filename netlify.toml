@@ -1,0 +1,3 @@
+# Netlify veröffentlicht nur den Ordner mit dem Spiel.
+[build]
+  publish = "Match_Cards"

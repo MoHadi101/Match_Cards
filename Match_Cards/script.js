@@ -1,7 +1,8 @@
 /* ===== Konfiguration ===== */
-const ICONS = ["🔥","💧","⚡","🌿","❄️","🌙","⭐","💎","🍀","👑"];
 const ROWS = 4;
 const COLS = 5;
+const PAIRS = (ROWS * COLS) / 2;
+const THEME_KEY = "memory.theme";
 
 /* ===== Spielzustand ===== */
 let deck = [];
@@ -16,6 +17,8 @@ let gameTimer = null;
 let seconds = 0;
 let previewTimeout = null;
 let countdownInterval = null;
+let progressInterval = null;
+let flipTimeout = null;
 
 /* ===== DOM-Referenzen ===== */
 const boardEl       = document.getElementById("board");
@@ -25,6 +28,8 @@ const countdownEl   = document.getElementById("countdown");
 const subtitle      = document.getElementById("subtitle");
 const progressBar   = document.getElementById("progressBar");
 const difficultyEl  = document.getElementById("difficulty");
+const themeEl       = document.getElementById("theme");
+const themeNameEl   = document.getElementById("themeName");
 const newGameBtn    = document.getElementById("newGameBtn");
 const playAgainBtn  = document.getElementById("playAgainBtn");
 
@@ -42,7 +47,9 @@ function newGame() {
   // Alles stoppen & zurücksetzen
   clearInterval(gameTimer);
   clearInterval(countdownInterval);
+  clearInterval(progressInterval);
   clearTimeout(previewTimeout);
+  clearTimeout(flipTimeout);
   overlay.classList.remove("show");
   banner.classList.remove("show");
 
@@ -56,23 +63,25 @@ function newGame() {
   moves = errors = pairsFound = seconds = 0;
   updateHUD();
 
-  // Deck bauen
-  deck = shuffle([...ICONS, ...ICONS]);
+  // Neue Bilder für diese Runde holen und Deck bauen
+  const round = pickRound(themeEl.value, PAIRS);
+  themeNameEl.textContent = round.name;
+  deck = shuffle([...round.pictures, ...round.pictures]);
 
   // Board rendern
   for (let r = 0; r < ROWS; r++) {
     const row = [];
     for (let c = 0; c < COLS; c++) {
-      const icon = deck.pop();
-      row.push(icon);
+      const picture = deck.pop();
+      row.push(picture.id);
 
       const card = document.createElement("div");
       card.className = "card";
-      card.dataset.icon = icon;
+      card.dataset.icon = picture.id;
       card.innerHTML = `
         <div class="card-inner">
           <div class="card-front">?</div>
-          <div class="card-back">${icon}</div>
+          <div class="card-back">${picture.html}</div>
         </div>`;
       card.addEventListener("click", () => selectCard(card));
       boardEl.appendChild(card);
@@ -102,7 +111,7 @@ function startPreview() {
 
   // Fortschrittsbalken animieren
   const startTime = Date.now();
-  const progressInterval = setInterval(() => {
+  progressInterval = setInterval(() => {
     const elapsed = Date.now() - startTime;
     const pct = Math.min(100, (elapsed / previewTime) * 100);
     progressBar.style.width = pct + "%";
@@ -125,7 +134,7 @@ function startPreview() {
     boardEl.querySelectorAll(".card").forEach(c => c.classList.remove("flipped"));
 
     // Nach Animation freigeben
-    setTimeout(() => {
+    flipTimeout = setTimeout(() => {
       boardEl.classList.remove("locked");
       locked = false;
       subtitle.textContent = "Jetzt spielen! Finde die Paare 🧠";
@@ -149,7 +158,7 @@ function startGameTimer() {
 function updateHUD() {
   document.getElementById("moves").textContent = moves;
   document.getElementById("errors").textContent = errors;
-  document.getElementById("pairs").textContent = pairsFound + "/" + ICONS.length;
+  document.getElementById("pairs").textContent = pairsFound + "/" + PAIRS;
 }
 
 /* ===== Karte anklicken ===== */
@@ -180,14 +189,14 @@ function checkMatch() {
     updateHUD();
     resetSelection();
 
-    if (pairsFound === ICONS.length) win();
+    if (pairsFound === PAIRS) win();
   } else {
     locked = true;
     boardEl.classList.add("locked");
     errors++;
     updateHUD();
 
-    setTimeout(() => {
+    flipTimeout = setTimeout(() => {
       firstCard.classList.remove("flipped");
       secondCard.classList.remove("flipped");
       boardEl.classList.remove("locked");
@@ -207,7 +216,7 @@ function win() {
   clearInterval(gameTimer);
   document.getElementById("finalStats").innerHTML =
     `⏱️ ${seconds}s &nbsp; • &nbsp; 🎯 ${moves} Züge &nbsp; • &nbsp; ❌ ${errors} Fehler`;
-  setTimeout(() => {
+  flipTimeout = setTimeout(() => {
     overlay.classList.add("show");
     launchConfetti();
   }, 500);
@@ -229,9 +238,25 @@ function launchConfetti() {
   }
 }
 
+/* ===== Themen-Menü ===== */
+function setupThemeMenu() {
+  Object.entries(EMOJI_THEMES).forEach(([key, theme]) => themeEl.add(new Option(theme.name, key)));
+  themeEl.add(new Option(MONSTER_NAME, MONSTER_THEME));
+
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch { /* Speicher gesperrt */ }
+  if ([...themeEl.options].some(option => option.value === saved)) themeEl.value = saved;
+
+  themeEl.addEventListener("change", () => {
+    try { localStorage.setItem(THEME_KEY, themeEl.value); } catch { /* Speicher gesperrt */ }
+    newGame();
+  });
+}
+
 /* ===== Event-Listener ===== */
 newGameBtn.addEventListener("click", newGame);
 playAgainBtn.addEventListener("click", newGame);
 
 /* ===== Beim Laden starten ===== */
+setupThemeMenu();
 newGame();
