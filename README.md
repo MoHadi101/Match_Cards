@@ -14,6 +14,7 @@ Gebaut mit reinem **HTML, CSS und JavaScript** – keine Bibliotheken und kein B
 
 ## ✨ Features
 
+* 🎲 **Jede Runde neue Bilder** – 10 Emoji-Themen mit je 24 Bildern und Monster, die jedes Mal neu gezeichnet werden.
 * 👀 **Vorschau-Phase** – Alle Karten werden kurz aufgedeckt, damit du sie dir einprägen kannst.
 * 🎚️ **3 Schwierigkeitsgrade** – Einfach (5 s), Normal (3 s), Schwer (1,5 s).
 * 🎬 **3D-Flip-Animationen** – Die Karten drehen sich realistisch um.
@@ -66,33 +67,19 @@ Sobald alle 10 Paare gefunden wurden, erscheint ein Konfetti-Regen mit deiner St
 
 ## 🎨 Anpassungen
 
-### Andere Symbole verwenden
+### Eigene Bilder verwenden
 
-In `script.js` kann oben die `ICONS`-Liste geändert werden:
+In `themes.js` stehen alle Themen. Ein neues Thema ist eine neue Zeile und erscheint automatisch im Menü:
 
 ```javascript
-const ICONS = ["🍎", "🍌", "🍇", "🍒", "🍓", "🥝", "🍑", "🍍", "🥥", "🍉"];
+wetter: { name: "☀️ Wetter", icons: "☀️ 🌈 ⛄ ..." },
 ```
 
-⚠️ Es müssen **10 verschiedene Symbole** sein, da das Board aus **4 × 5 = 20 Karten** besteht und somit **10 Paare** benötigt.
+⚠️ Ein Thema braucht **mindestens 20 verschiedene Emojis**, getrennt durch Leerzeichen. So kommt nie ein Bild aus der letzten Runde wieder.
 
 ### Board-Größe ändern
 
-Für ein kleineres Spielfeld mit **4 × 4 = 16 Karten** (= 8 Paare):
-
-```javascript
-const ICONS = ["🔥", "💧", "⚡", "🌿", "❄️", "🌙", "⭐", "💎"]; // 8 Stück
-const ROWS = 4;
-const COLS = 4;
-```
-
-Anschließend muss in `style.css` das Grid angepasst werden:
-
-```css
-#board {
-  grid-template-columns: repeat(4, 1fr);
-}
-```
+In `script.js` `ROWS` und `COLS` anpassen (das Produkt muss gerade sein) und in `style.css` die Spaltenzahl von `#board` auf denselben Wert setzen. Die Anzahl der Paare wird berechnet. Bei mehr als 10 Paaren braucht jedes Thema mindestens doppelt so viele Emojis wie Paare.
 
 ### Farben anpassen
 
@@ -125,7 +112,6 @@ Die Werte werden in **Millisekunden** angegeben:
 * [ ] 👥 **2-Spieler-Modus** – Abwechselnd am selben Gerät
 * [ ] 💡 **Tipp-Button** – Zeigt kurz 2 Karten (kostet 1 Fehler)
 * [ ] 🌓 **Dark-/Light-Mode-Umschalter**
-* [ ] 🎨 **Theme-Auswahl** – Emojis, Tiere, Pokéball-Symbole
 * [ ] 📊 **Statistik-Seite** – Beste Zeit, durchschnittliche Züge
 * [ ] 🌐 **Mehrsprachigkeit** – Deutsch / Englisch
 

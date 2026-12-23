@@ -9,6 +9,7 @@
 <body>
 
   <h1>MEMORY MATCH</h1>
+  <p class="theme-name" id="themeName"></p>
   <p class="subtitle" id="subtitle">Präge dir die Karten ein!</p>
 
   <div class="hud">
@@ -27,7 +28,10 @@
   </div>
 
   <div class="controls">
-    <select id="difficulty">
+    <select id="theme" aria-label="Bilder">
+      <option value="random" selected>🎲 Überraschung</option>
+    </select>
+    <select id="difficulty" aria-label="Schwierigkeit">
       <option value="5000">😌 Einfach (5s Vorschau)</option>
       <option value="3000" selected>🙂 Normal (3s Vorschau)</option>
       <option value="1500">😈 Schwer (1,5s Vorschau)</option>
@@ -40,10 +44,11 @@
       <h2>🎉 Gewonnen!</h2>
       <p>Du hast alle Paare gefunden.</p>
       <div class="big" id="finalStats"></div>
-      <button id="playAgainBtn">Nochmal spielen</button>
+      <button id="playAgainBtn">Weiter mit neuen Bildern</button>
     </div>
   </div>
 
+  <script src="themes.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
